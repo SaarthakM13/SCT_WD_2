@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chronos - A high-precision, interactive stopwatch with advanced lap split analytics and fluid glowing dark theme configurations.">
+  <title>Chronos | High-Precision Stopwatch</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-purple">
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <svg class="brand-icon" viewBox="0 0 24 24" width="24" height="24">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <polyline points="12 6 12 12 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-title">Chronos</span>
+      </div>
+
+      <div class="header-controls">
+        <!-- Audio Feedback Toggle -->
+        <button class="control-toggle-btn" id="audio-toggle" aria-label="Toggle sound feedback" title="Toggle Sound Feedback">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="audio-on-icon">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="audio-off-icon" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <!-- Theme Selector -->
+        <div class="theme-picker">
+          <button class="theme-dot dot-purple active" data-theme="purple" title="Cyber Purple" aria-label="Switch to Purple Theme"></button>
+          <button class="theme-dot dot-blue" data-theme="blue" title="Deep Blue" aria-label="Switch to Blue Theme"></button>
+          <button class="theme-dot dot-green" data-theme="green" title="Emerald Green" aria-label="Switch to Green Theme"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+      <!-- Stopwatch Screen Face -->
+      <section class="display-section">
+        <div class="chrono-face-wrapper">
+          <!-- Circular animated SVG ring -->
+          <svg class="progress-ring" viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="3" />
+            <circle class="ring-indicator" id="progress-indicator-circle" cx="100" cy="100" r="90" fill="none" stroke-width="3" stroke-linecap="round" />
+          </svg>
+
+          <!-- Core digits -->
+          <div class="digits-container">
+            <div class="digits-time">
+              <span class="digit" id="val-hours">00</span><span class="colon">:</span><span class="digit" id="val-minutes">00</span><span class="colon">:</span><span class="digit" id="val-seconds">00</span>
+            </div>
+            <div class="digits-ms">
+              <span id="val-ms">00</span>
+            </div>
+            <div class="status-indicator" id="chrono-status-text">Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Controls -->
+      <section class="controls-section">
+        <button class="btn btn-secondary" id="btn-lap" disabled>Lap</button>
+        <button class="btn btn-primary" id="btn-start">Start</button>
+        <button class="btn btn-secondary" id="btn-reset">Reset</button>
+      </section>
+
+      <!-- Statistics Dashboard -->
+      <section class="stats-section glass-panel" id="stats-dashboard" style="display: none;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-lbl">Fastest Lap</span>
+            <span class="stat-val monospace green-text" id="stat-fastest">00:00.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-lbl">Average Lap</span>
+            <span class="stat-val monospace" id="stat-average">00:00.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-lbl">Slowest Lap</span>
+            <span class="stat-val monospace red-text" id="stat-slowest">00:00.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Laps List Section -->
+      <section class="laps-section glass-panel" id="laps-panel" style="display: none;">
+        <div class="laps-header-row">
+          <span>Lap</span>
+          <span>Split Time</span>
+          <span>Total Time</span>
+        </div>
+        <div class="laps-container" id="laps-list-container">
+          <!-- Lap list rows will be injected dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Chronos Stopwatch | Precision timing core. Built for Task 02.</p>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
